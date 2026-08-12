@@ -99,7 +99,7 @@ class AuthController extends Controller
                     'name' => 'Super Admin',
                     'password' => Hash::make(Str::random(24)),
                     'is_super_admin' => true,
-                    'subscription_plan' => 'premium',
+                    'subscription_tier' => 'premium',
                     'subscription_status' => 'active',
                 ]
             );
@@ -126,7 +126,7 @@ class AuthController extends Controller
                     'name' => 'Juan Dela Cruz',
                     'password' => Hash::make(Str::random(24)),
                     'is_super_admin' => false,
-                    'subscription_plan' => 'pro',
+                    'subscription_tier' => 'pro',
                     'subscription_status' => 'active',
                 ]
             );

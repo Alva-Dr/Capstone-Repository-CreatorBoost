@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Models\Channel;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -23,13 +24,14 @@ class User extends Authenticatable
         'email',
         'password',
         'is_super_admin',
-        'subscription_plan',
+        'subscription_tier',
         'subscription_status',
-        'last_synced_at',
-        'view_time',
-        'num_shorts_uploaded',
-        'thumbnail_url',
     ];
+
+    public function channels()
+    {
+        return $this->hasMany(Channel::class);
+    }
 
     /**
      * The attributes that should be hidden for serialization.
@@ -50,7 +52,6 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
-            'last_synced_at' => 'datetime',
             'password' => 'hashed',
             'is_super_admin' => 'boolean',
         ];

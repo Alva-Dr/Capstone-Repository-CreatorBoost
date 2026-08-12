@@ -21,7 +21,7 @@ class DatabaseSeeder extends Seeder
             'email' => 'admin@creatorboost.test',
             'password' => \Illuminate\Support\Facades\Hash::make('password'),
             'is_super_admin' => true,
-            'subscription_plan' => 'premium',
+            'subscription_tier' => 'premium',
             'subscription_status' => 'active',
         ]);
 
@@ -31,7 +31,7 @@ class DatabaseSeeder extends Seeder
             'email' => 'juan@creatorboost.ph',
             'password' => \Illuminate\Support\Facades\Hash::make('password'),
             'is_super_admin' => false,
-            'subscription_plan' => 'pro',
+            'subscription_tier' => 'pro',
             'subscription_status' => 'active',
         ]);
 
@@ -41,7 +41,7 @@ class DatabaseSeeder extends Seeder
             'email' => 'maria@example.com',
             'password' => \Illuminate\Support\Facades\Hash::make('password'),
             'is_super_admin' => false,
-            'subscription_plan' => 'free',
+            'subscription_tier' => 'free',
             'subscription_status' => 'active',
         ]);
 
@@ -50,7 +50,7 @@ class DatabaseSeeder extends Seeder
             'email' => 'dax@example.com',
             'password' => \Illuminate\Support\Facades\Hash::make('password'),
             'is_super_admin' => false,
-            'subscription_plan' => 'premium',
+            'subscription_tier' => 'premium',
             'subscription_status' => 'active',
         ]);
 
@@ -59,7 +59,7 @@ class DatabaseSeeder extends Seeder
             'email' => 'sarah@example.com',
             'password' => \Illuminate\Support\Facades\Hash::make('password'),
             'is_super_admin' => false,
-            'subscription_plan' => 'pro',
+            'subscription_tier' => 'pro',
             'subscription_status' => 'expired',
         ]);
 
@@ -68,7 +68,7 @@ class DatabaseSeeder extends Seeder
             'email' => 'kenji@example.com',
             'password' => \Illuminate\Support\Facades\Hash::make('password'),
             'is_super_admin' => false,
-            'subscription_plan' => 'free',
+            'subscription_tier' => 'free',
             'subscription_status' => 'expired',
         ]);
     }

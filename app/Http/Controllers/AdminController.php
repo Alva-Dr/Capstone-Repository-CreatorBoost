@@ -23,13 +23,13 @@ class AdminController extends Controller
 
         $validated = $request->validate([
             'is_super_admin' => 'required|boolean',
-            'subscription_plan' => 'required|string|in:free,pro,premium',
+            'subscription_tier' => 'required|string|in:free,pro,premium',
             'subscription_status' => 'required|string|in:active,expired',
         ]);
 
         $user->update([
             'is_super_admin' => $validated['is_super_admin'],
-            'subscription_plan' => $validated['subscription_plan'],
+            'subscription_tier' => $validated['subscription_tier'],
             'subscription_status' => $validated['subscription_status'],
         ]);
 

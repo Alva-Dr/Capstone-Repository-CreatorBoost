@@ -22,7 +22,7 @@
                             <p class="text-xs text-cb-muted">SEO dashboard inspired by YouTube creator studio layout.</p>
                         </div>
                     </div>
-                    <button class="btn-primary text-xs px-4 py-2">Upload Video</button>
+                    <button type="button" onclick="switchTab('upload-video')" class="btn-primary text-xs px-4 py-2">Upload Video</button>
                 </div>
 
                 <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -79,7 +79,109 @@
         </div>
     </div>
 
-    <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+    <div class="grid gap-4 xl:grid-cols-[1.2fr_0.8fr]">
+        <div class="cb-card overflow-hidden">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-cb-muted">Sample simulation</p>
+                    <h3 class="text-lg font-bold text-cb-text">SEO tags are generated first, then forwarded to the AI layer</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="runSampleSimulation()" class="btn-primary text-xs px-3 py-2">Run Sample</button>
+                    <span class="badge badge-purple">Demo Flow</span>
+                </div>
+            </div>
+
+            <div class="mt-4 grid gap-3 lg:grid-cols-[1.05fr_0.95fr]">
+                <div class="rounded-2xl border border-cb-border bg-cb-surface-2/70 p-4">
+                    <p class="text-xs font-semibold text-cb-text">Generated tag package</p>
+                    <div id="sample-tags" class="mt-3 flex flex-wrap gap-2">
+                        @php $sampleTags = ['youtube seo', 'davao city vlog', 'beginner guide', 'content creator ph', 'viral title ideas', 'creator growth']; @endphp
+                        @foreach($sampleTags as $tag)
+                            <span class="rounded-full border border-cb-border bg-cb-surface px-2.5 py-1 text-[11px] text-cb-text">{{ $tag }}</span>
+                        @endforeach
+                    </div>
+                    <div class="mt-4 rounded-xl border border-cb-accent/20 bg-cb-accent/10 p-3">
+                        <p class="text-[10px] uppercase tracking-[0.2em] text-cb-accent">Forwarded to OpenAI</p>
+                        <p class="mt-1 text-sm text-cb-text">The mock payload combines topic, niche, and suggested tags before returning polished titles and descriptions.</p>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl border border-cb-border bg-cb-surface-2/70 p-4">
+                    <p class="text-xs font-semibold text-cb-text">SEO result snapshot</p>
+                    <div class="mt-3 space-y-3">
+                        <div class="flex items-center justify-between rounded-xl bg-cb-surface px-3 py-2">
+                            <div>
+                                <p class="text-[10px] uppercase tracking-[0.2em] text-cb-muted">Suggested title</p>
+                                <p class="text-sm font-semibold text-cb-text">Start YouTube in Davao in 2025</p>
+                            </div>
+                            <span id="sample-grade" class="badge badge-green">92</span>
+                        </div>
+                        <div class="flex items-center justify-between rounded-xl bg-cb-surface px-3 py-2">
+                            <div>
+                                <p class="text-[10px] uppercase tracking-[0.2em] text-cb-muted">SEO score</p>
+                                <p id="sample-score" class="text-sm font-semibold text-cb-text">84/100</p>
+                            </div>
+                            <span class="badge badge-green">Ready</span>
+                        </div>
+                        <div class="flex items-center justify-between rounded-xl bg-cb-surface px-3 py-2">
+                            <div>
+                                <p class="text-[10px] uppercase tracking-[0.2em] text-cb-muted">AI handoff</p>
+                                <p id="sample-forward" class="text-sm font-semibold text-cb-text">Davao City YouTube starter guide</p>
+                            </div>
+                            <span class="badge badge-purple">OpenAI</span>
+                        </div>
+                        <div class="flex items-center justify-between rounded-xl bg-cb-surface px-3 py-2">
+                            <div>
+                                <p class="text-[10px] uppercase tracking-[0.2em] text-cb-muted">Description strength</p>
+                                <p class="text-sm font-semibold text-cb-text">Long-tail keywords included</p>
+                            </div>
+                            <span class="badge badge-blue">88</span>
+                        </div>
+                        <div class="flex items-center justify-between rounded-xl bg-cb-surface px-3 py-2">
+                            <div>
+                                <p class="text-[10px] uppercase tracking-[0.2em] text-cb-muted">Tag coverage</p>
+                                <p class="text-sm font-semibold text-cb-text">Broad + niche combo</p>
+                            </div>
+                            <span class="badge badge-yellow">84</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cb-card">
+            <p class="text-[10px] uppercase tracking-[0.2em] text-cb-muted">Analytics preview</p>
+            <h3 class="mt-1 text-lg font-bold text-cb-text">Performance pulse</h3>
+            <div class="mt-4 space-y-3">
+                <div class="rounded-2xl border border-cb-border bg-cb-surface-2/70 p-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-semibold text-cb-text">CTR trend</span>
+                        <span class="text-sm font-bold text-cb-red">+14%</span>
+                    </div>
+                    <div class="mt-2 h-2 rounded-full bg-cb-surface">
+                        <div class="h-2 w-[72%] rounded-full bg-gradient-to-r from-cb-red to-cb-accent"></div>
+                    </div>
+                </div>
+                <div class="rounded-2xl border border-cb-border bg-cb-surface-2/70 p-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-semibold text-cb-text">Suggested focus</span>
+                        <span class="text-sm font-bold text-cb-accent">Local search</span>
+                    </div>
+                    <p class="mt-2 text-xs text-cb-muted">Your strongest opportunity is still region-specific long-tail keywords.</p>
+                </div>
+                <div class="rounded-2xl border border-cb-border bg-cb-surface-2/70 p-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-semibold text-cb-text">Next action</span>
+                        <span class="text-sm font-bold text-cb-yellow">Refresh tags</span>
+                    </div>
+                    <p class="mt-2 text-xs text-cb-muted">A short tag refresh can lift the next video’s discovery potential quickly.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-4 mt-4">
         @php
         $feedVideos = [
             ['title' => 'How to Start YouTube in Davao City 2025', 'channel' => 'CreatorBoost Studio', 'views' => '24K views', 'time' => '2 hours ago'],
@@ -311,6 +413,74 @@
 
 
 {{-- ===================================================================
+     TAB: UPLOAD VIDEO
+     =================================================================== --}}
+<div data-panel="upload-video" class="tab-panel hidden p-4 md:p-6 slide-in-up">
+    <div class="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
+        <div class="cb-card space-y-5">
+            <div>
+                <p class="text-[10px] uppercase tracking-[0.2em] text-cb-muted">Upload workflow</p>
+                <h2 class="text-lg font-bold text-cb-text">Upload a video to prep it for SEO analysis</h2>
+                <p class="mt-2 text-sm text-cb-muted">This demo keeps everything in the current session so you can test the experience right away without introducing database changes.</p>
+            </div>
+
+            <form onsubmit="handleUploadVideo(event)" class="space-y-4">
+                <div class="grid gap-4 md:grid-cols-2">
+                    <div>
+                        <label class="cb-label" for="upload-title">Video Title</label>
+                        <input type="text" id="upload-title" class="cb-input" placeholder="e.g. How to Start YouTube in Davao City 2025" required />
+                    </div>
+                    <div>
+                        <label class="cb-label" for="upload-category">Category</label>
+                        <input type="text" id="upload-category" class="cb-input" placeholder="Education, Vlog, Tech..." />
+                    </div>
+                </div>
+
+                <div>
+                    <label class="cb-label" for="upload-description">Description</label>
+                    <textarea id="upload-description" class="cb-input cb-textarea" rows="4" placeholder="Write a short summary for your new upload..." required></textarea>
+                </div>
+
+                <div>
+                    <label class="cb-label" for="upload-tags">Tags</label>
+                    <input type="text" id="upload-tags" class="cb-input" placeholder="youtube seo, davao city, beginner guide" />
+                </div>
+
+                <div>
+                    <label class="cb-label" for="upload-file">Video File</label>
+                    <label class="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-dashed border-cb-border bg-cb-surface-2/70 px-4 py-3 text-sm text-cb-text transition hover:border-cb-accent/60">
+                        <span id="upload-file-label">Choose a video file</span>
+                        <span class="rounded-full bg-cb-accent/15 px-3 py-1 text-[11px] font-semibold text-cb-accent">Browse</span>
+                        <input type="file" id="upload-file" accept="video/*" class="hidden" onchange="updateUploadLabel()" />
+                    </label>
+                </div>
+
+                <div class="flex flex-wrap gap-3">
+                    <button type="submit" class="btn-primary text-xs px-4 py-2">Publish to Studio</button>
+                    <button type="button" onclick="clearUploadForm()" class="px-4 py-2 rounded-xl border border-cb-border text-cb-text text-xs font-semibold hover:bg-cb-surface-2 transition-colors">Reset</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="cb-card space-y-4">
+            <div>
+                <p class="text-[10px] uppercase tracking-[0.2em] text-cb-muted">What happens next</p>
+                <h3 class="text-lg font-bold text-cb-text">Your upload is instantly ready for optimization</h3>
+            </div>
+            <ul class="space-y-2 text-sm text-cb-muted">
+                <li class="flex gap-2"><span class="text-cb-accent">•</span> The title, description, and tags are copied into the SEO scorer.</li>
+                <li class="flex gap-2"><span class="text-cb-accent">•</span> Your chosen file name is kept as the upload preview.</li>
+                <li class="flex gap-2"><span class="text-cb-accent">•</span> You can continue with AI suggestions and metadata refinement right away.</li>
+            </ul>
+            <div class="rounded-2xl border border-cb-border bg-cb-surface-2/70 p-4">
+                <p class="text-[10px] uppercase tracking-[0.2em] text-cb-muted">Upload preview</p>
+                <p id="upload-preview" class="mt-2 text-sm font-semibold text-cb-text">No video uploaded yet.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{{-- ===================================================================
      TAB: SEO SCORING ENGINE
      =================================================================== --}}
 <div data-panel="seo-scorer" class="tab-panel hidden p-4 md:p-6 slide-in-up">
@@ -379,6 +549,15 @@
                     <div id="tags-hints" class="mt-2 space-y-1"></div>
                 </div>
 
+                {{-- Category --}}
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="cb-label" for="meta-category">Category <span class="text-cb-red normal-case font-normal">· optional</span></label>
+                        <span class="text-[10px] text-cb-muted">Used for upload preview</span>
+                    </div>
+                    <input type="text" id="meta-category" class="cb-input" placeholder="Education, Vlog, Tech, Business..." maxlength="60" />
+                </div>
+
                 {{-- Thumbnail text --}}
                 <div>
                     <div class="flex items-center justify-between mb-1">
@@ -390,12 +569,24 @@
                     <div id="thumb-hints" class="mt-2 space-y-1"></div>
                 </div>
 
+                {{-- Keyword relevance --}}
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="cb-label">Keyword Relevance <span class="text-cb-red normal-case font-normal">· 10% weight</span></label>
+                        <span id="keyword-score-badge" class="badge badge-red text-[9px]">0/10</span>
+                    </div>
+                    <div id="keyword-hints" class="mt-2 space-y-1"></div>
+                </div>
+
                 <div class="flex flex-wrap gap-3 pt-2 border-t border-cb-border">
                     <button onclick="calcSeo()" class="btn-primary text-xs">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
                         Recalculate Score
                     </button>
                     <button onclick="clearSeoForm()" class="btn-secondary text-xs">Clear Fields</button>
+                    <button onclick="transferSeoToUpload()" class="btn-accent text-xs">
+                        ↪ Transfer to Upload
+                    </button>
                     <button onclick="switchTab('ai-recommend'); prefillAI()" class="btn-accent text-xs">
                         ✨ Get AI Suggestions
                     </button>
@@ -412,8 +603,8 @@
                     <h2 class="text-sm font-bold text-cb-text">SEO Score</h2>
                     <p class="text-xs text-cb-muted">Real-time analysis</p>
                 </div>
-                <div class="relative w-40 h-40">
-                    <svg class="w-40 h-40 -rotate-90" viewBox="0 0 160 160">
+                <div class="relative w-56 h-56">
+                    <svg class="w-56 h-56 -rotate-90" viewBox="0 0 160 160">
                         <circle cx="80" cy="80" r="70" fill="none" stroke="#1C1F2B" stroke-width="14"/>
                         <circle id="seo-ring" cx="80" cy="80" r="70" fill="none" stroke="url(#seoGrad)" stroke-width="14"
                                 stroke-dasharray="439.8" stroke-dashoffset="439.8" stroke-linecap="round"
@@ -427,9 +618,9 @@
                         </defs>
                     </svg>
                     <div class="absolute inset-0 flex flex-col items-center justify-center">
-                        <span id="seo-total-score" class="text-4xl font-extrabold text-cb-text transition-all">0</span>
-                        <span class="text-xs text-cb-muted">/100</span>
-                        <span id="seo-grade-label" class="mt-1 badge badge-red text-[10px]">No Data</span>
+                        <span id="seo-total-score" class="text-6xl font-extrabold text-cb-text transition-all">0</span>
+                        <span class="text-sm text-cb-muted">/100</span>
+                        <span id="seo-grade-label" class="mt-2 badge badge-red text-[11px]">No Data</span>
                     </div>
                 </div>
 
@@ -437,10 +628,11 @@
                 <div class="w-full space-y-3">
                     @php
                     $subScores = [
-                        ['id' => 'bar-title', 'label' => 'Title',       'max' => 40, 'color' => 'bg-cb-red'],
-                        ['id' => 'bar-desc',  'label' => 'Description', 'max' => 30, 'color' => 'bg-cb-accent'],
-                        ['id' => 'bar-tags',  'label' => 'Tags',        'max' => 20, 'color' => 'bg-cb-purple'],
-                        ['id' => 'bar-thumb', 'label' => 'Thumbnail',   'max' => 10, 'color' => 'bg-cb-yellow'],
+                        ['id' => 'bar-title', 'label' => 'TS = Title Optimization Score',       'max' => 40, 'color' => 'bg-cb-red'],
+                        ['id' => 'bar-desc',  'label' => 'DS = Description Optimization Score', 'max' => 30, 'color' => 'bg-cb-accent'],
+                        ['id' => 'bar-tags',  'label' => 'GS = Tag Optimization Score',        'max' => 20, 'color' => 'bg-cb-purple'],
+                        ['id' => 'bar-thumb', 'label' => 'MS = Thumbnail Optimization Score',   'max' => 10, 'color' => 'bg-cb-yellow'],
+                        ['id' => 'bar-keyword', 'label' => 'KS = Keyword Relevance Score',   'max' => 10, 'color' => 'bg-emerald-500'],
                     ];
                     @endphp
                     @foreach($subScores as $s)
@@ -852,8 +1044,8 @@
     $activeSubs = $users->filter(fn($u) => $u->subscription_status === 'active' && !$u->is_super_admin)->count();
     $mrr = $users->sum(function($u) {
         if ($u->subscription_status !== 'active' || $u->is_super_admin) return 0;
-        if ($u->subscription_plan === 'pro') return 19;
-        if ($u->subscription_plan === 'premium') return 49;
+        if ($u->subscription_tier === 'pro') return 19;
+        if ($u->subscription_tier === 'premium') return 49;
         return 0;
     });
 @endphp
@@ -947,9 +1139,9 @@
                             @endif
                         </td>
                         <td class="py-3.5 px-3">
-                            @if($user->subscription_plan === 'pro')
+                            @if($user->subscription_tier === 'pro')
                                 <span class="badge badge-green text-[9px]">Pro ($19/mo)</span>
-                            @elseif($user->subscription_plan === 'premium')
+                            @elseif($user->subscription_tier === 'premium')
                                 <span class="badge badge-blue text-[9px]">Premium ($49/mo)</span>
                             @else
                                 <span class="badge text-[9px] bg-cb-surface-3 text-cb-muted border border-cb-border">Free ($0/mo)</span>
@@ -1056,6 +1248,29 @@ function calcSeo() {
     const tags  = document.getElementById('meta-tags').value.trim();
     const thumb = document.getElementById('meta-thumb').value.trim();
 
+    // ---- Keyword scoring (10 pts) ----
+    let keywordScore = 0;
+    const keywordHints = [];
+    const keywordTerms = title.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+    const primaryKeyword = keywordTerms[0] || '';
+
+    if (primaryKeyword && desc.toLowerCase().includes(primaryKeyword)) {
+        keywordScore += 5;
+        keywordHints.push({ok: true, msg: 'The main keyword appears in the description'});
+    } else if (primaryKeyword) {
+        keywordHints.push({ok: false, msg: 'Repeat the main keyword in the description to improve relevance'});
+    } else {
+        keywordHints.push({ok: false, msg: 'Type a main keyword in the title first'});
+    }
+
+    if (primaryKeyword && tags.toLowerCase().includes(primaryKeyword)) {
+        keywordScore += 5;
+        keywordHints.push({ok: true, msg: 'The main keyword also appears in your tags'});
+    } else if (primaryKeyword) {
+        keywordHints.push({ok: false, msg: 'Add the main keyword to your tags as well'});
+    }
+    keywordScore = Math.min(10, keywordScore);
+
     // ---- Title scoring (40 pts) ----
     let titleScore = 0;
     const titleLen = title.length;
@@ -1067,25 +1282,25 @@ function calcSeo() {
 
     if (titleLen >= 40 && titleLen <= 70) { titleScore += 15; titleHints.push({ok: true,  msg: `Good title length (${titleLen} chars)`}); }
     else if (titleLen > 0) {
-        if (titleLen < 40) titleHints.push({ok: false, msg: `Title too short (${titleLen} chars). Aim for 40–70.`});
-        else               titleHints.push({ok: false, msg: `Title too long (${titleLen} chars). Aim for 40–70.`});
+        if (titleLen < 40) titleHints.push({ok: false, msg: `Keep the title a bit longer. Aim for about 40–70 characters.`});
+        else               titleHints.push({ok: false, msg: `Shorten the title slightly. Aim for about 40–70 characters.`});
         titleScore += 5;
     }
-    if (title.match(/\d{4}/))     { titleScore += 5;  titleHints.push({ok: true,  msg: 'Year in title (boosts recency)'}); }
-    if (/[A-Z]/.test(title[0]))   { titleScore += 5;  titleHints.push({ok: true,  msg: 'Title starts with a capital letter'}); }
-    if (titleWords.length >= 5)   { titleScore += 5;  titleHints.push({ok: true,  msg: `Title has ${titleWords.length} words (good depth)`}); }
+    if (title.match(/\d{4}/))     { titleScore += 5;  titleHints.push({ok: true,  msg: 'Adding a year makes the title feel more current'}); }
+    if (/[A-Z]/.test(title[0]))   { titleScore += 5;  titleHints.push({ok: true,  msg: 'The title starts with a capital letter'}); }
+    if (titleWords.length >= 5)   { titleScore += 5;  titleHints.push({ok: true,  msg: `Your title has ${titleWords.length} words, which is a good level of detail`}); }
     if (title.match(/\b(how|why|what|best|top|guide|tips|tutorial|review)\b/i)) {
-        titleScore += 5; titleHints.push({ok: true, msg: 'Power word detected in title'});
+        titleScore += 5; titleHints.push({ok: true, msg: 'This title uses a strong keyword-style word'});
     }
     if (titleWords.length > 0 && /[a-z]/i.test(titleWords[0])) {
         const firstWord = titleWords[0].toLowerCase();
         if (['how','why','best','top','what','get','make','learn'].includes(firstWord))
-            titleHints.push({ok: true, msg: 'Keyword-rich word at the start'});
+            titleHints.push({ok: true, msg: 'The main keyword appears near the beginning'});
     }
     if (title.includes('|') || title.includes('-'))
-        { titleScore += 5; titleHints.push({ok: true, msg: 'Uses separator for clarity (| or -)'}); }
+        { titleScore += 5; titleHints.push({ok: true, msg: 'Using a separator helps the title feel clearer'}); }
     else if (titleLen > 0)
-        titleHints.push({ok: false, msg: 'Consider adding | or – to separate ideas'});
+        titleHints.push({ok: false, msg: 'Try adding a separator like | or - to make the title easier to read'});
     titleScore = Math.min(40, titleScore);
 
     // ---- Description scoring (30 pts) ----
@@ -1095,24 +1310,24 @@ function calcSeo() {
     const descHints = [];
     document.getElementById('desc-word-count').textContent = `${descLen} words`;
 
-    if (descLen >= 250)      { descScore += 12; descHints.push({ok: true,  msg: `Great length (${descLen} words). Excellent!`}); }
-    else if (descLen >= 150) { descScore += 8;  descHints.push({ok: true,  msg: `Good length (${descLen} words). Aim for 250+.`}); }
-    else if (descLen >= 80)  { descScore += 4;  descHints.push({ok: false, msg: `Description short (${descLen} words). Aim for 250+.`}); }
-    else if (descLen > 0)    { descScore += 1;  descHints.push({ok: false, msg: `Too brief (${descLen} words). Minimum 80 recommended.`}); }
+    if (descLen >= 250)      { descScore += 12; descHints.push({ok: true,  msg: `Great description length (${descLen} words). This gives more room for keywords.`}); }
+    else if (descLen >= 150) { descScore += 8;  descHints.push({ok: true,  msg: `Good description length (${descLen} words). You can make it a bit richer.`}); }
+    else if (descLen >= 80)  { descScore += 4;  descHints.push({ok: false, msg: `Your description is still short. Try to reach 250 words or more.`}); }
+    else if (descLen > 0)    { descScore += 1;  descHints.push({ok: false, msg: `Add a little more detail. A longer description helps viewers and search.`}); }
 
-    if (desc.match(/https?:\/\//))    { descScore += 4; descHints.push({ok: true,  msg: 'Contains links (timestamps/social)'}); }
-    else if (descLen > 0)               descHints.push({ok: false, msg: 'Add social links or timestamps for engagement'});
+    if (desc.match(/https?:\/\//))    { descScore += 4; descHints.push({ok: true,  msg: 'You added links, which helps viewers find more content'}); }
+    else if (descLen > 0)               descHints.push({ok: false, msg: 'Add a link or timestamp to make the description more useful'});
 
-    if (desc.match(/#\w+/))            { descScore += 4; descHints.push({ok: true,  msg: 'Hashtags found in description'}); }
-    else if (descLen > 0)               descHints.push({ok: false, msg: 'Add 3–5 hashtags at the end of description'});
+    if (desc.match(/#\w+/))            { descScore += 4; descHints.push({ok: true,  msg: 'Hashtags are included, which can help discovery'}); }
+    else if (descLen > 0)               descHints.push({ok: false, msg: 'Add 3–5 relevant hashtags at the end of the description'});
 
     if (title.length > 0 && desc.toLowerCase().includes(title.split(' ')[0].toLowerCase())) {
-        descScore += 5; descHints.push({ok: true, msg: 'Primary keyword matches in title & description'});
+        descScore += 5; descHints.push({ok: true, msg: 'The main keyword appears in both the title and description'});
     } else if (descLen > 0 && title.length > 0) {
-        descHints.push({ok: false, msg: 'Mention your main title keyword in the description'});
+        descHints.push({ok: false, msg: 'Repeat the main keyword in the description to improve relevance'});
     }
-    if (desc.match(/\d{1,2}:\d{2}/))  { descScore += 5; descHints.push({ok: true,  msg: 'Timestamps found (improves watch time)'}); }
-    else if (descLen > 0)               descHints.push({ok: false, msg: 'Add timestamps to improve navigation & CTR'});
+    if (desc.match(/\d{1,2}:\d{2}/))  { descScore += 5; descHints.push({ok: true,  msg: 'Timestamps make the video easier to navigate'}); }
+    else if (descLen > 0)               descHints.push({ok: false, msg: 'Add timestamps so viewers can jump to key parts quickly'});
     descScore = Math.min(30, descScore);
 
     // ---- Tags scoring (20 pts) ----
@@ -1122,40 +1337,40 @@ function calcSeo() {
     const tagsHints = [];
     document.getElementById('tag-char-count').textContent = `${tagCharLen}/500`;
 
-    if (tagList.length >= 10)        { tagsScore += 8;  tagsHints.push({ok: true,  msg: `Good tag count: ${tagList.length} tags`}); }
-    else if (tagList.length >= 5)    { tagsScore += 4;  tagsHints.push({ok: false, msg: `${tagList.length} tags found. Aim for 10–15.`}); }
-    else if (tagList.length > 0)     { tagsScore += 1;  tagsHints.push({ok: false, msg: `Only ${tagList.length} tags. Add at least 10.`}); }
+    if (tagList.length >= 10)        { tagsScore += 8;  tagsHints.push({ok: true,  msg: `You added ${tagList.length} tags, which is a strong start`}); }
+    else if (tagList.length >= 5)    { tagsScore += 4;  tagsHints.push({ok: false, msg: `You have ${tagList.length} tags. Try adding a few more for better coverage.`}); }
+    else if (tagList.length > 0)     { tagsScore += 1;  tagsHints.push({ok: false, msg: `Add more tags so the video has broader reach.`}); }
 
-    if (tagCharLen >= 350)           { tagsScore += 6;  tagsHints.push({ok: true,  msg: `Using ${tagCharLen}/500 tag characters. Great utilization!`}); }
-    else if (tagCharLen >= 200)      { tagsScore += 3;  tagsHints.push({ok: false, msg: `Using ${tagCharLen}/500. Fill more tag characters.`}); }
-    else if (tagCharLen > 0)         tagsHints.push({ok: false, msg: `Using ${tagCharLen}/500. Use all 500 characters for best results.`});
+    if (tagCharLen >= 350)           { tagsScore += 6;  tagsHints.push({ok: true,  msg: `You used ${tagCharLen}/500 characters, which is excellent.`}); }
+    else if (tagCharLen >= 200)      { tagsScore += 3;  tagsHints.push({ok: false, msg: `You used ${tagCharLen}/500 characters. Add a few more relevant tags.`}); }
+    else if (tagCharLen > 0)         tagsHints.push({ok: false, msg: `Try to use more of the 500-character tag space for better targeting.`});
 
     const longTailTags = tagList.filter(t => t.split(' ').length >= 3);
-    if (longTailTags.length >= 3)    { tagsScore += 6;  tagsHints.push({ok: true,  msg: `${longTailTags.length} long-tail tags found (great for niche ranking)`}); }
-    else if (tagList.length > 0)     tagsHints.push({ok: false, msg: 'Add long-tail tags (3+ words) for niche SEO'});
+    if (longTailTags.length >= 3)    { tagsScore += 6;  tagsHints.push({ok: true,  msg: `${longTailTags.length} niche tags were found, which helps reach the right audience`}); }
+    else if (tagList.length > 0)     tagsHints.push({ok: false, msg: 'Add a few longer, more specific tags to target niche viewers'});
     tagsScore = Math.min(20, tagsScore);
 
     // ---- Thumbnail scoring (10 pts) ----
     let thumbScore = 0;
     const thumbHints = [];
     if (thumb.length > 0) {
-        if (/[A-Z]{2,}/.test(thumb))     { thumbScore += 4; thumbHints.push({ok: true,  msg: 'Uses uppercase/bold-style text (high CTR)'}); }
-        else                               thumbHints.push({ok: false, msg: 'Use UPPERCASE text for thumbnail overlay'});
-        if (thumb.split(' ').length <= 5) { thumbScore += 3; thumbHints.push({ok: true,  msg: 'Short and punchy thumbnail text. Excellent!'}); }
-        else                               thumbHints.push({ok: false, msg: 'Keep thumbnail text to 5 words or fewer'});
-        if (thumb.match(/\d/))            { thumbScore += 3; thumbHints.push({ok: true,  msg: 'Contains a number (increases CTR by up to 36%)'}); }
-        else                               thumbHints.push({ok: false, msg: 'Add a number to your thumbnail text for CTR'}); 
+        if (/[A-Z]{2,}/.test(thumb))     { thumbScore += 4; thumbHints.push({ok: true,  msg: 'The thumbnail text uses bold, high-contrast words'}); }
+        else                               thumbHints.push({ok: false, msg: 'Try using a few uppercase words to make the thumbnail stand out'});
+        if (thumb.split(' ').length <= 5) { thumbScore += 3; thumbHints.push({ok: true,  msg: 'The thumbnail text is short and easy to read'}); }
+        else                               thumbHints.push({ok: false, msg: 'Keep the thumbnail text short so it is easier to read quickly'});
+        if (thumb.match(/\d/))            { thumbScore += 3; thumbHints.push({ok: true,  msg: 'A number helps the thumbnail feel more specific and clickable'}); }
+        else                               thumbHints.push({ok: false, msg: 'Add a number to make the thumbnail feel more interesting'}); 
     } else {
-        thumbHints.push({ok: false, msg: 'Add thumbnail text/overlay description for scoring'});
+        thumbHints.push({ok: false, msg: 'Add thumbnail text to improve click-through potential'});
     }
     thumbScore = Math.min(10, thumbScore);
 
     // ---- Total ----
-    const total = titleScore + descScore + tagsScore + thumbScore;
-    updateScoreUI(total, titleScore, descScore, tagsScore, thumbScore, titleHints, descHints, tagsHints, thumbHints);
+    const total = titleScore + descScore + tagsScore + thumbScore + keywordScore;
+    updateScoreUI(total, titleScore, descScore, tagsScore, thumbScore, keywordScore, titleHints, descHints, tagsHints, thumbHints, keywordHints);
 }
 
-function updateScoreUI(total, t, d, tg, th, tHints, dHints, tgHints, thHints) {
+function updateScoreUI(total, t, d, tg, th, ks, tHints, dHints, tgHints, thHints, kHints) {
     // Main ring
     const ring = document.getElementById('seo-ring');
     const circumference = 439.8;
@@ -1167,10 +1382,10 @@ function updateScoreUI(total, t, d, tg, th, tHints, dHints, tgHints, thHints) {
     // Grade label
     const gradeEl = document.getElementById('seo-grade-label');
     let gradeClass, gradeText;
-    if (total >= 80) { gradeClass = 'badge-green';  gradeText = '🏆 Excellent'; }
-    else if (total >= 60) { gradeClass = 'badge-blue';   gradeText = '👍 Good'; }
-    else if (total >= 40) { gradeClass = 'badge-yellow'; gradeText = '⚠️ Fair'; }
-    else { gradeClass = 'badge-red'; gradeText = '🔴 Poor'; }
+    if (total >= 75) { gradeClass = 'badge-green';  gradeText = '🏆 Well Optimized'; }
+    else if (total >= 60) { gradeClass = 'badge-blue';   gradeText = '👍 Moderately Optimized'; }
+    else if (total >= 40) { gradeClass = 'badge-yellow'; gradeText = '⚠️ Needs Improvement'; }
+    else { gradeClass = 'badge-red'; gradeText = '🔴 Poorly Optimized'; }
     gradeEl.className = `mt-1 badge ${gradeClass} text-[10px]`;
     gradeEl.textContent = gradeText;
 
@@ -1180,6 +1395,7 @@ function updateScoreUI(total, t, d, tg, th, tHints, dHints, tgHints, thHints) {
         {id: 'bar-desc',  val: d, max: 30},
         {id: 'bar-tags',  val: tg, max: 20},
         {id: 'bar-thumb', val: th, max: 10},
+        {id: 'bar-keyword', val: ks, max: 10},
     ];
     subs.forEach(s => {
         document.getElementById(s.id + '-text').textContent = `${s.val} / ${s.max}`;
@@ -1191,6 +1407,7 @@ function updateScoreUI(total, t, d, tg, th, tHints, dHints, tgHints, thHints) {
     document.getElementById('desc-score-badge').textContent  = `${d}/30`;
     document.getElementById('tags-score-badge').textContent  = `${tg}/20`;
     document.getElementById('thumb-score-badge').textContent = `${th}/10`;
+    document.getElementById('keyword-score-badge').textContent = `${ks}/10`;
 
     const badgeClass = score => {
         const pct = parseInt(score.split('/')[0]) / parseInt(score.split('/')[1]) * 100;
@@ -1199,7 +1416,7 @@ function updateScoreUI(total, t, d, tg, th, tHints, dHints, tgHints, thHints) {
         if (pct >= 25) return 'badge-yellow';
         return 'badge-red';
     };
-    ['title-score-badge','desc-score-badge','tags-score-badge','thumb-score-badge'].forEach(id => {
+    ['title-score-badge','desc-score-badge','tags-score-badge','thumb-score-badge','keyword-score-badge'].forEach(id => {
         const el = document.getElementById(id);
         el.className = `badge ${badgeClass(el.textContent)} text-[9px]`;
     });
@@ -1209,20 +1426,21 @@ function updateScoreUI(total, t, d, tg, th, tHints, dHints, tgHints, thHints) {
     renderHints('desc-hints',  dHints);
     renderHints('tags-hints',  tgHints);
     renderHints('thumb-hints', thHints);
+    renderHints('keyword-hints', kHints);
 
     // Audit checklist
-    renderAudit([...tHints, ...dHints, ...tgHints, ...thHints]);
+    renderAudit([...tHints, ...dHints, ...tgHints, ...thHints, ...kHints]);
 }
 
 function renderHints(containerId, hints) {
     const el = document.getElementById(containerId);
     if (!hints.length) { el.innerHTML = ''; return; }
     el.innerHTML = hints.map(h => `
-        <div class="flex items-start gap-1.5">
-            <svg class="w-3 h-3 mt-0.5 flex-shrink-0 ${h.ok ? 'text-emerald-400' : 'text-cb-red'}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <div class="flex items-start gap-1.5 rounded-lg border border-cb-border/70 bg-cb-surface-2/70 px-2 py-1.5">
+            <svg class="w-3.5 h-3.5 mt-0.5 flex-shrink-0 ${h.ok ? 'text-emerald-400' : 'text-cb-red'}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                 ${h.ok ? '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>' : '<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>'}
             </svg>
-            <span class="text-[10px] ${h.ok ? 'text-emerald-400' : 'text-cb-muted'}">${h.msg}</span>
+            <span class="text-[10px] leading-relaxed ${h.ok ? 'text-emerald-400' : 'text-cb-muted'}">${h.msg}</span>
         </div>`).join('');
 }
 
@@ -1233,9 +1451,10 @@ function renderAudit(allHints) {
     const total  = allHints.length;
     el.innerHTML = `
         <div class="flex items-center justify-between mb-2 pb-2 border-b border-cb-border">
-            <span class="text-xs font-semibold text-cb-text">Audit Results</span>
-            <span class="badge ${passed === total ? 'badge-green' : passed >= total*0.6 ? 'badge-blue' : 'badge-yellow'} text-[9px]">${passed}/${total} passed</span>
+            <span class="text-xs font-semibold text-cb-text">What to improve next</span>
+            <span class="badge ${passed === total ? 'badge-green' : passed >= total*0.6 ? 'badge-blue' : 'badge-yellow'} text-[9px]">${passed}/${total} done</span>
         </div>
+        <p class="text-[10px] text-cb-muted mb-2">Here is the simplest next step for each area:</p>
         ${allHints.map(h => `
         <div class="flex items-start gap-2 py-1">
             <div class="w-3.5 h-3.5 rounded-full flex-shrink-0 mt-0.5 flex items-center justify-center ${h.ok ? 'bg-emerald-500/20' : 'bg-red-500/20'}">
@@ -1247,13 +1466,142 @@ function renderAudit(allHints) {
         </div>`).join('')}`;
 }
 
+function runSampleSimulation() {
+    const scenarios = [
+        {
+            topic: 'Davao City YouTube starter guide',
+            score: '84/100',
+            grade: 'Excellent',
+            gradeValue: '92',
+            forward: 'Davao City YouTube starter guide',
+            tags: ['youtube seo', 'davao city vlog', 'beginner guide', 'content creator ph', 'viral title ideas', 'creator growth']
+        },
+        {
+            topic: 'Local food review content strategy',
+            score: '89/100',
+            grade: 'Excellent',
+            gradeValue: '94',
+            forward: 'Local food review content strategy',
+            tags: ['food review', 'local seo', 'video hooks', 'philippines content', 'creator growth', 'short-form strategy']
+        },
+        {
+            topic: 'Budget camera setup for beginners',
+            score: '78/100',
+            grade: 'Good',
+            gradeValue: '84',
+            forward: 'Budget camera setup for beginners',
+            tags: ['budget camera', 'youtube tech', 'philippines vlog', 'creator tips', 'seo tags', 'camera setup']
+        }
+    ];
+
+    const sim = scenarios[Math.floor(Math.random() * scenarios.length)];
+    const scoreEl = document.getElementById('sample-score');
+    const gradeEl = document.getElementById('sample-grade');
+    const topicEl = document.getElementById('sample-topic');
+    const forwardEl = document.getElementById('sample-forward');
+    const tagsEl = document.getElementById('sample-tags');
+
+    if (scoreEl) scoreEl.textContent = sim.score;
+    if (gradeEl) {
+        gradeEl.textContent = sim.gradeValue;
+        gradeEl.className = `badge ${sim.grade === 'Excellent' ? 'badge-green' : 'badge-blue'}`;
+    }
+    if (topicEl) topicEl.textContent = sim.topic;
+    if (forwardEl) forwardEl.textContent = sim.forward;
+    if (tagsEl) {
+        tagsEl.innerHTML = sim.tags.map(tag => `<span class="rounded-full border border-cb-border bg-cb-surface px-2.5 py-1 text-[11px] text-cb-text">${tag}</span>`).join('');
+    }
+
+    showToast('Sample SEO simulation refreshed.', 'success');
+}
+
 function clearSeoForm() {
-    ['meta-title','meta-desc','meta-tags','meta-thumb','yt-url'].forEach(id => {
+    ['meta-title','meta-desc','meta-tags','meta-thumb','meta-category','yt-url'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.value = '';
     });
     calcSeo();
     showToast('Form cleared.', 'info');
+}
+
+function transferSeoToUpload() {
+    const title = document.getElementById('meta-title').value.trim();
+    const description = document.getElementById('meta-desc').value.trim();
+    const tags = document.getElementById('meta-tags').value.trim();
+    const category = document.getElementById('meta-category').value.trim();
+
+    if (!title && !description && !tags && !category) {
+        showToast('No SEO metadata available to transfer.', 'error');
+        return;
+    }
+
+    const uploadTitle = document.getElementById('upload-title');
+    const uploadDescription = document.getElementById('upload-description');
+    const uploadTags = document.getElementById('upload-tags');
+    const uploadCategory = document.getElementById('upload-category');
+
+    if (uploadTitle) uploadTitle.value = title;
+    if (uploadDescription) uploadDescription.value = description;
+    if (uploadTags) uploadTags.value = tags;
+    if (uploadCategory) uploadCategory.value = category;
+
+    const preview = document.getElementById('upload-preview');
+    if (preview) {
+        preview.textContent = `${title || 'Untitled'} • ${category || 'General'} • transferred from SEO scorer`;
+    }
+
+    showToast('SEO metadata transferred to upload form.', 'success');
+}
+
+function updateUploadLabel() {
+    const input = document.getElementById('upload-file');
+    const label = document.getElementById('upload-file-label');
+    if (label) {
+        label.textContent = input && input.files && input.files[0] ? input.files[0].name : 'Choose a video file';
+    }
+}
+
+function clearUploadForm() {
+    ['upload-title','upload-category','upload-description','upload-tags'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+    });
+    const fileInput = document.getElementById('upload-file');
+    if (fileInput) fileInput.value = '';
+    const label = document.getElementById('upload-file-label');
+    if (label) label.textContent = 'Choose a video file';
+    const preview = document.getElementById('upload-preview');
+    if (preview) preview.textContent = 'No video uploaded yet.';
+    showToast('Upload form reset.', 'info');
+}
+
+function handleUploadVideo(event) {
+    event.preventDefault();
+
+    const title = document.getElementById('upload-title').value.trim();
+    const description = document.getElementById('upload-description').value.trim();
+    const tags = document.getElementById('upload-tags').value.trim();
+    const category = document.getElementById('upload-category').value.trim();
+    const fileInput = document.getElementById('upload-file');
+    const fileName = fileInput && fileInput.files && fileInput.files[0] ? fileInput.files[0].name : 'No file selected';
+
+    if (!title || !description) {
+        showToast('Please add a title and description before publishing.', 'error');
+        return;
+    }
+
+    const preview = document.getElementById('upload-preview');
+    if (preview) {
+        preview.textContent = `${title} • ${category || 'General'} • ${fileName}`;
+    }
+
+    document.getElementById('meta-title').value = title;
+    document.getElementById('meta-desc').value = description;
+    document.getElementById('meta-tags').value = tags;
+    document.getElementById('meta-thumb').value = category || 'uploaded-video';
+    calcSeo();
+    switchTab('seo-scorer');
+    showToast('Video uploaded successfully. It is ready for SEO analysis.', 'success');
 }
 
 // ===================================================================
@@ -1458,7 +1806,7 @@ function openEditModal(user) {
     document.getElementById('edit-user-email').textContent = user.email;
     document.getElementById('edit-user-role').value = user.is_super_admin ? "1" : "0";
     document.getElementById('edit-user-status').value = user.subscription_status;
-    document.getElementById('edit-user-plan').value = user.subscription_plan;
+    document.getElementById('edit-user-plan').value = user.subscription_tier;
     
     document.getElementById('edit-user-modal').classList.remove('hidden');
 }
@@ -1485,7 +1833,7 @@ function saveUserChanges(event) {
         body: JSON.stringify({
             is_super_admin: role === '1',
             subscription_status: status,
-            subscription_plan: plan
+            subscription_tier: plan
         })
     })
     .then(res => res.json())

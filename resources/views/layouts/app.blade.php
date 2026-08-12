@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="light" id="html-root">
+<html lang="en" class="dark" id="html-root">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -64,9 +64,9 @@
                 <div class="flex-shrink-0">
                     @if(auth()->user()->is_super_admin)
                         <span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-cb-purple/15 text-cb-purple border border-cb-purple/25">ADMIN</span>
-                    @elseif(auth()->user()->subscription_plan === 'pro')
+                    @elseif(auth()->user()->subscription_tier === 'pro')
                         <span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">PRO</span>
-                    @elseif(auth()->user()->subscription_plan === 'premium')
+                    @elseif(auth()->user()->subscription_tier === 'premium')
                         <span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-cb-accent/15 text-cb-accent border border-cb-accent/25">PREM</span>
                     @else
                         <span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-cb-muted/15 text-cb-muted border border-cb-muted/25">FREE</span>
@@ -80,7 +80,8 @@
                 @php
                     $navItems = [
                         ['id' => 'overview',     'label' => 'Overview',         'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>'],
-                        ['id' => 'seo-scorer',   'label' => 'SEO Scorer',        'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>'],
+                        ['id' => 'upload-video', 'label' => 'Upload Video',     'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6H16a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v8"/>'],
+                        ['id' => 'seo-scorer',   'label' => 'SEO Scorer',       'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>'],
                         ['id' => 'ai-recommend', 'label' => 'AI Recommendations','icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>'],
                     ];
                 @endphp
@@ -213,11 +214,12 @@
 
         // =========== TAB SWITCHING ===========
         const tabMeta = {
-            'overview':     { title: 'Dashboard Overview',         subtitle: 'Welcome back, {{ explode(' ', auth()?->user()?->name ?? 'Guest')[0] }}! Your channel is growing.' },
-            'seo-scorer':   { title: 'SEO Scoring Engine',         subtitle: 'Analyze and optimize your video metadata in real-time.' },
-            'ai-recommend': { title: 'AI Recommendations',         subtitle: 'Generate AI-powered titles, tags & content inspiration.' },
-            'settings':     { title: 'Settings',                   subtitle: 'Manage your preferences, theme, and API connections.' },
-            'admin':        { title: 'Accounts & Subscriptions Monitor', subtitle: 'Manage registered user accounts, role definitions, and billing plans.' },
+            'overview':      { title: 'Dashboard Overview',         subtitle: 'Welcome back, {{ explode(' ', auth()?->user()?->name ?? 'Guest')[0] }}! Your channel is growing.' },
+            'upload-video':  { title: 'Upload Video',              subtitle: 'Upload and prep your next video for SEO scoring.' },
+            'seo-scorer':    { title: 'SEO Scoring Engine',        subtitle: 'Analyze and optimize your video metadata in real-time.' },
+            'ai-recommend':  { title: 'AI Recommendations',        subtitle: 'Generate AI-powered titles, tags & content inspiration.' },
+            'settings':      { title: 'Settings',                  subtitle: 'Manage your preferences, theme, and API connections.' },
+            'admin':         { title: 'Accounts & Subscriptions Monitor', subtitle: 'Manage registered user accounts, role definitions, and billing plans.' },
         };
         function switchTab(id) {
             // Update nav links
