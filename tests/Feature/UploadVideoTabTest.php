@@ -21,5 +21,7 @@ class UploadVideoTabTest extends TestCase
         $response->assertSee('Upload a video to prep it for SEO analysis');
         $response->assertSee('Video Title');
         $response->assertSee('Transfer to Upload');
+        $response->assertSee('AI video reading');
+        $response->assertSee('Analyze video');
     }
 }

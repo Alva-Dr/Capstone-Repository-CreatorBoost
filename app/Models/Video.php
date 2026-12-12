@@ -36,6 +36,36 @@ class Video extends Model
         return $this->belongsToMany(Keyword::class, 'video_tags');
     }
 
+    public function applyKeywordPhrases(array $phrases, ?int $userId = null)
+    {
+        $owner = $userId ?? ($this->channel?->user_id ?? auth()->id());
+
+        $keywordIds = collect($phrases)
+            ->map(function (string $phrase) use ($owner): ?int {
+                $phrase = trim($phrase);
+                if ($phrase === '') {
+                    return null;
+                }
+
+                $keyword = Keyword::firstOrCreate(
+                    ['phrase' => $phrase, 'user_id' => $owner],
+                    ['last_updated' => now()],
+                );
+
+                $keyword->increment('times_used');
+
+                return $keyword->id;
+            })
+            ->filter()
+            ->values();
+
+        if ($keywordIds->isNotEmpty()) {
+            $this->tags()->syncWithoutDetaching($keywordIds->all());
+        }
+
+        return $keywordIds;
+    }
+
     public function optimizationChecklist()
     {
         return $this->hasOne(OptimizationChecklist::class);

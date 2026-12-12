@@ -14,6 +14,27 @@ return [
     |
     */
 
+    /*
+    |--------------------------------------------------------------------------
+    | Video Analysis API
+    |--------------------------------------------------------------------------
+    |
+    | The upload workflow can read a video and turn it into keywords, tags,
+    | and description drafts. The mock driver works locally; switch to the
+    | "http" driver and set an endpoint to plug in a real video-understanding
+    | service without changing application code.
+    |
+    */
+
+    'video_ai' => [
+        'driver' => env('VIDEO_AI_DRIVER', 'mock'),
+        'endpoint' => env('VIDEO_AI_ENDPOINT'),
+        'api_key' => env('VIDEO_AI_API_KEY'),
+        'timeout' => (int) env('VIDEO_AI_TIMEOUT', 120),
+        'disk' => env('VIDEO_AI_DISK', 'local'),
+        'max_upload_mb' => (int) env('VIDEO_AI_MAX_UPLOAD_MB', 200),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],

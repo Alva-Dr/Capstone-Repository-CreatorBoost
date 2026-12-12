@@ -6,41 +6,43 @@
 <div class="min-h-screen flex items-center justify-center px-4 py-10">
     <div class="w-full max-w-md space-y-6">
         <div class="text-center">
-            <div class="mx-auto mb-4 w-16 h-16 rounded-full bg-cb-red/10 flex items-center justify-center text-cb-red text-3xl font-bold">G</div>
-            <h1 class="text-2xl font-bold text-cb-text">Sign in with Google</h1>
-            <p class="text-sm text-cb-muted mt-2">Connect your YouTube channel and start analyzing videos.</p>
+            <div class="mx-auto mb-4 w-14 h-14 rounded-2xl bg-gradient-to-br from-cb-primary to-cb-sage flex items-center justify-center shadow-lg shadow-cb-primary/20">
+                <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.2 8.2 0 0 0 4.8 1.54V6.78a4.85 4.85 0 0 1-1.03-.09z"/></svg>
+            </div>
+            <h1 class="text-2xl font-bold text-cb-text">Welcome to CreatorBoost</h1>
+            <p class="text-sm text-cb-muted mt-2">Your calm, focused workspace for YouTube SEO.</p>
         </div>
 
         <div class="cb-card p-6 space-y-5">
             <div class="space-y-3">
-                <p class="text-sm text-cb-text">Use your Gmail account to sign in and grant access to YouTube channel data.</p>
-                <a href="{{ route('auth.google.redirect') }}" class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-900 shadow-sm hover:bg-slate-50 transition">
-                    <img src="https://www.svgrepo.com/show/355037/google.svg" alt="Google" class="w-5 h-5" />
-                    Continue with Google
-                </a>
-                <form method="POST" action="{{ route('login.demo') }}" class="space-y-2.5">
+                <p class="text-sm text-cb-muted leading-relaxed">Google and YouTube connection will be added when OAuth credentials are configured. For now, use a demo account to explore the creator workspace or the platform admin console.</p>
+                <form method="POST" action="{{ route('demo.login') }}">
                     @csrf
-                    <input type="hidden" name="role" id="demo-role" value="user" />
-                    <button type="submit" onclick="document.getElementById('demo-role').value='user'" class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-cb-red text-white px-4 py-3 text-sm font-semibold shadow-sm hover:bg-cb-red-dark transition cursor-pointer">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        Continue as Demo User
+                    <button type="submit" class="btn-primary w-full py-3 text-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
+                        Continue as demo creator
                     </button>
-                    <button type="submit" onclick="document.getElementById('demo-role').value='admin'" class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-cb-accent to-cb-purple text-white px-4 py-3 text-sm font-semibold shadow-sm hover:opacity-95 hover:shadow-lg transition cursor-pointer">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        Continue as Super Admin
+                </form>
+                <form method="POST" action="{{ route('demo.admin.login') }}">
+                    @csrf
+                    <button type="submit" class="btn-secondary w-full py-3 text-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                        Continue as demo admin
                     </button>
                 </form>
             </div>
 
-            <div class="rounded-3xl bg-cb-surface-2 p-4 border border-cb-border text-xs text-cb-muted">
-                <p class="font-semibold text-cb-text mb-2">Why Google login?</p>
+            <div class="rounded-2xl bg-cb-surface-2 p-4 border border-cb-border text-xs text-cb-muted">
+                <p class="font-semibold text-cb-text mb-2">Two demo experiences</p>
                 <ul class="space-y-2 list-disc list-inside">
-                    <li>Secure Gmail authentication</li>
-                    <li>Fetch YouTube channel and video metadata</li>
-                    <li>Skip manual login/password flow</li>
+                    <li>Creator demo opens the SEO dashboard, upload flow, and AI tools</li>
+                    <li>Admin demo opens the platform operations console</li>
+                    <li>Connect Google later when OAuth is ready</li>
                 </ul>
             </div>
         </div>
+
+        <p class="text-center text-[11px] text-cb-muted">CreatorBoost · YouTube SEO Platform</p>
     </div>
 </div>
 @endsection
